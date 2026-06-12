@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinderella Beauty Center — Doha, Qatar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <img src="brand_assets/salon logo.jpeg" alt="Cinderella Beauty Center" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home"     data-en="Home"    data-ar="الرئيسية">Home</a></li>
+        <li><a href="#services" data-en="Services" data-ar="الخدمات">Services</a></li>
+        <li><a href="#about"    data-en="About"   data-ar="من نحن">About</a></li>
+        <li><a href="#gallery"  data-en="Gallery" data-ar="المعرض">Gallery</a></li>
+        <li><a href="#contact"  data-en="Contact" data-ar="اتصل بنا">Contact</a></li>
+      </ul>
+      <a href="#booking" class="btn-nav" onclick="scrollToBooking(event,'')">
+        <span data-en="BOOK NOW" data-ar="احجزي الآن">BOOK NOW</span>
+      </a>
+      <div class="lang-toggle" id="langToggle">
+        <button class="lang-btn active" id="langEn" onclick="setLang('en')">EN</button>
+        <div class="lang-divider"></div>
+        <button class="lang-btn" id="langAr" onclick="setLang('ar')">AR</button>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <ul>
+        <li><a href="#home"     data-en="Home"    data-ar="الرئيسية">Home</a></li>
+        <li><a href="#services" data-en="Services" data-ar="الخدمات">Services</a></li>
+        <li><a href="#about"    data-en="About"   data-ar="من نحن">About</a></li>
+        <li><a href="#gallery"  data-en="Gallery" data-ar="المعرض">Gallery</a></li>
+        <li><a href="#contact"  data-en="Contact" data-ar="اتصل بنا">Contact</a></li>
+        <li><a href="#booking" onclick="scrollToBooking(event,'')" data-en="BOOK NOW" data-ar="احجزي الآن">BOOK NOW</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1 data-en="ELEVATING|BEAUTY,|ONE TOUCH|AT A TIME." data-ar="ارتقِ بجمالك|لمسة واحدة|في كل مرة">ELEVATING<br>BEAUTY,<br>ONE TOUCH<br>AT A TIME.</h1>
+      <a href="#booking" class="btn-dark" onclick="scrollToBooking(event,'')">
+        <span data-en="BOOK NOW" data-ar="احجزي الآن">BOOK NOW</span>
+      </a>
+    </div>
+    <div class="hero-image">
+      <div class="hero-img-bg">
+        <p class="hero-overlay" data-en="YOUR|BEAUTY|IS OUR|ART" data-ar="جمالكِ|هو|فننا">YOUR<br>BEAUTY<br>IS OUR<br>ART</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE STRIP -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <span>HAIR &nbsp;·&nbsp; NAILS &nbsp;·&nbsp; FACIAL &nbsp;·&nbsp; MASSAGE &nbsp;·&nbsp; BODY &nbsp;·&nbsp; DOHA &nbsp;·&nbsp; QATAR &nbsp;·&nbsp; 30 YEARS OF BEAUTY &nbsp;·&nbsp; </span>
+      <span>HAIR &nbsp;·&nbsp; NAILS &nbsp;·&nbsp; FACIAL &nbsp;·&nbsp; MASSAGE &nbsp;·&nbsp; BODY &nbsp;·&nbsp; DOHA &nbsp;·&nbsp; QATAR &nbsp;·&nbsp; 30 YEARS OF BEAUTY &nbsp;·&nbsp; </span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-text">
+      <span class="eyebrow rose" data-en="WE ARE CINDERELLA" data-ar="نحن سندريلا">WE ARE CINDERELLA</span>
+      <span class="eyebrow muted" data-en="OUR PHILOSOPHY" data-ar="فلسفتنا">OUR PHILOSOPHY</span>
+      <p class="about-body" data-en="A celebrated beauty sanctuary in the heart of Doha, Qatar. Cinderella Beauty Center has been trusted by women across Qatar for over 30 years — a place where timeless grace meets modern artistry. Our team of stylists, colourists and beauty experts work together to craft outstanding transformations for every client, every visit." data-ar="ملاذ جمالي متميّز في قلب الدوحة، قطر. يثق في مركز سندريلا للتجميل آلاف النساء في قطر منذ أكثر من ٣٠ عامًا — مكان تلتقي فيه الأناقة الخالدة بالفن المعاصر. فريقنا من الخبراء يعمل معًا لتقديم تجربة تحوّل استثنائية لكل عميلة في كل زيارة.">
+        A celebrated beauty sanctuary in the heart of Doha, Qatar. Cinderella Beauty Center has been trusted by women across Qatar for over 30 years &mdash; a place where timeless grace meets modern artistry. Our team of stylists, colourists and beauty experts work together to craft outstanding transformations for every client, every visit.
+      </p>
+      <a href="#booking" class="btn-outline-rose" onclick="scrollToBooking(event,'')">
+        <span data-en="BOOK NOW" data-ar="احجزي الآن">BOOK NOW</span>
+      </a>
+    </div>
+    <div class="about-photos">
+      <div class="about-photo p1"></div>
+      <div class="about-photo p2"></div>
+      <div class="about-photo p3"></div>
+      <div class="about-photo p4"></div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO INTRO -->
+  <section class="portfolio">
+    <div class="portfolio-header">
+      <span class="eyebrow rose" data-en="OUR WORK" data-ar="أعمالنا">OUR WORK</span>
+      <h2 class="display-heading" data-en="PORTFOLIO" data-ar="المعرض">PORTFOLIO</h2>
+      <p class="portfolio-sub" data-en="HAIRSTYLES / TREATMENTS / REVIEWS" data-ar="تسريحات / علاجات / آراء العملاء">HAIRSTYLES&nbsp;/&nbsp;TREATMENTS&nbsp;/&nbsp;REVIEWS</p>
+    </div>
+    <div class="portfolio-photos">
+      <div class="portfolio-photo pp1"></div>
+      <div class="portfolio-photo pp2"></div>
+      <div class="portfolio-photo pp3"></div>
+    </div>
+  </section>
+
+
+<!-- SERVICES -->
+  <section class="services" id="services">
+    <h2 class="services-title" data-en="OUR SERVICES" data-ar="خدماتنا">OUR SERVICES</h2>
+    <div class="services-grid">
+      <div class="svc-card hair"    onclick="scrollToBooking(event,'Hair')">
+        <div class="svc-inner">
+          <h3 data-en="HAIR"    data-ar="الشعر">HAIR</h3>
+          <span class="svc-cta" data-en="BOOK →" data-ar="← احجزي">BOOK &rarr;</span>
+        </div>
+      </div>
+      <div class="svc-card facial"  onclick="scrollToBooking(event,'Facial')">
+        <div class="svc-inner">
+          <h3 data-en="FACIAL"  data-ar="الوجه">FACIAL</h3>
+          <span class="svc-cta" data-en="BOOK →" data-ar="← احجزي">BOOK &rarr;</span>
+        </div>
+      </div>
+      <div class="svc-card nails"   onclick="scrollToBooking(event,'Nails')">
+        <div class="svc-inner">
+          <h3 data-en="NAILS"   data-ar="الأظافر">NAILS</h3>
+          <span class="svc-cta" data-en="BOOK →" data-ar="← احجزي">BOOK &rarr;</span>
+        </div>
+      </div>
+      <div class="svc-card massage" onclick="scrollToBooking(event,'Massage')">
+        <div class="svc-inner">
+          <h3 data-en="MASSAGE" data-ar="المساج">MASSAGE</h3>
+          <span class="svc-cta" data-en="BOOK →" data-ar="← احجزي">BOOK &rarr;</span>
+        </div>
+      </div>
+      <div class="svc-card body"    onclick="scrollToBooking(event,'Body')">
+        <div class="svc-inner">
+          <h3 data-en="BODY"    data-ar="الجسم">BODY</h3>
+          <span class="svc-cta" data-en="BOOK →" data-ar="← احجزي">BOOK &rarr;</span>
+        </div>
+      </div>
+    </div>
+    <a href="#booking" class="btn-rose" onclick="scrollToBooking(event,'')">
+      <span data-en="BOOK NOW" data-ar="احجزي الآن">BOOK NOW</span>
+    </a>
+  </section>
+
+  <!-- WORKING HOURS -->
+  <section class="hours">
+    <div class="hours-text">
+      <span class="eyebrow rose" data-en="DOHA · QATAR" data-ar="الدوحة · قطر">DOHA &middot; QATAR</span>
+      <h2 class="hours-heading" data-en="WORKING|HOURS" data-ar="مواعيد|العمل">WORKING<br>HOURS</h2>
+      <div class="hours-list">
+        <div class="hours-row">
+          <span data-en="EVERY DAY" data-ar="كل يوم">EVERY DAY</span>
+          <span data-en="10 AM – 9 PM" data-ar="10 ص – 9 م">10 AM &ndash; 9 PM</span>
+        </div>
+      </div>
+      <p class="hours-note">
+        <span data-en="Walk-ins welcome · Appointments preferred" data-ar="زيارة مباشرة مرحّب بها · الحجز المسبق مفضّل">Walk-ins welcome &middot; Appointments preferred</span><br>
+        <span data-en="Call: +974 4487 2782" data-ar="اتصل: +974 4487 2782">Call: +974 4487 2782</span>
+      </p>
+    </div>
+    <div class="hours-visual">
+      <div class="hours-ring">
+        <span class="hours-ring-text" data-en="OPEN|DAILY" data-ar="مفتوح|دائماً">OPEN<br>DAILY</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="gallery-bg">
+      <a href="https://www.instagram.com/cindrellabeautycenter" target="_blank" class="insta-btn" aria-label="Visit Instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="34" height="34" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      </a>
+      <p class="gallery-caption" data-en="FOLLOW OUR WORK ON INSTAGRAM" data-ar="تابعونا على إنستغرام">FOLLOW OUR WORK ON INSTAGRAM</p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <span class="eyebrow rose" data-en="KIND WORDS" data-ar="كلمات العملاء">KIND WORDS</span>
+    <h2 class="testimonials-heading" data-en="WHAT OUR CLIENTS SAY" data-ar="ماذا تقول عميلاتنا">WHAT OUR CLIENTS SAY</h2>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">&ldquo;Very quick and good service. All the staffs are friendly and approachable. They handle kids with care and love.&rdquo;</p>
+        <p class="testimonial-name">SANJEEDA HOSSAIN</p>
+        <p class="testimonial-service" data-en="General Services" data-ar="خدمات عامة">General Services</p>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote">&ldquo;If you&rsquo;re looking for a top-notch beauty center with a relaxing atmosphere, Cinderella Beauty Center is the place to go. The staff was extremely professional and friendly. I went in for a facial, and it was just perfect — from the products used to the attention to detail, everything was spot on. I would highly recommend Cinderella Beauty Center to anyone looking for excellent services and a serene atmosphere.&rdquo;</p>
+        <p class="testimonial-name">BALU BABU</p>
+        <p class="testimonial-service" data-en="Facial" data-ar="العناية بالوجه">Facial</p>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-quote" data-en="&ldquo;I&rsquo;ve been coming to Cinderella for over five years. Their hair colouring is absolutely flawless — I always leave feeling like a completely new person.&rdquo;" data-ar="&ldquo;أزور سندريلا منذ أكثر من خمس سنوات. تلوين الشعر لديهم رائع تمامًا — أخرج دائمًا وأنا أشعر بنفسي شخصًا جديدًا.&rdquo;">&ldquo;I&rsquo;ve been coming to Cinderella for over five years. Their hair colouring is absolutely flawless — I always leave feeling like a completely new person.&rdquo;</p>
+        <p class="testimonial-name">FATIMA A.</p>
+        <p class="testimonial-service" data-en="Hair Services" data-ar="خدمات الشعر">Hair Services</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-info">
+      <h3 class="contact-title" data-en="FIND US" data-ar="موقعنا">FIND US</h3>
+      <p data-en="Doha, Qatar" data-ar="الدوحة، قطر">Doha, Qatar</p>
+      <p>&#128222; +974 4487 2782</p>
+      <p>&#128241; +974 3399 4471 (WhatsApp)</p>
+      <p>&#128337; <span data-en="Every day: 10AM – 9PM" data-ar="كل يوم: 10 صباحاً – 9 مساءً">Every day: 10AM &ndash; 9PM</span></p>
+      <div class="contact-btns">
+        <a href="https://maps.app.goo.gl/kdcuHRLtbCAsFChh6" target="_blank" class="btn-outline-dark">
+          <span data-en="GET DIRECTIONS" data-ar="احصل على الاتجاهات">GET DIRECTIONS</span>
+        </a>
+        <a href="https://www.instagram.com/cindrellabeautycenter" target="_blank" class="btn-outline-dark">
+          <span data-en="INSTAGRAM" data-ar="إنستغرام">INSTAGRAM</span>
+        </a>
+      </div>
+    </div>
+    <div class="contact-map">
+      <div class="loc-scene" id="locScene">
+        <div class="loc-card" id="locCard" onclick="toggleMapCard()">
+          <div class="loc-gradient-overlay"></div>
+          <div class="loc-iframe-wrap" id="locIframeWrap">
+            <iframe
+              src="https://maps.google.com/maps?q=Cinderella+Beauty+Center+Doha+Qatar&output=embed&hl=en"
+              title="Cinderella Beauty Center — Doha, Qatar"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+            <div class="loc-iframe-fade"></div>
+          </div>
+          <div class="loc-grid-bg">
+            <svg width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <pattern id="locGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(196,117,106,0.15)" stroke-width="0.6"/>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#locGrid)"/>
+            </svg>
+          </div>
+          <div class="loc-content">
+            <div class="loc-top-row">
+              <svg class="loc-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+                <line x1="9" x2="9" y1="3" y2="18"/>
+                <line x1="15" x2="15" y1="6" y2="21"/>
+              </svg>
+              <div class="loc-live">
+                <span class="loc-live-dot"></span>
+                <span class="loc-live-label" data-en="OPEN DAILY" data-ar="مفتوح يومياً">OPEN DAILY</span>
+              </div>
+              <button class="loc-close-btn" onclick="event.stopPropagation(); toggleMapCard()" aria-label="Close map">&#10005;</button>
+            </div>
+            <div class="loc-bottom-row">
+              <h3 class="loc-name" data-en="Cinderella Beauty Center" data-ar="مركز سندريلا للتجميل">Cinderella Beauty Center</h3>
+              <p class="loc-address" data-en="Doha, Qatar" data-ar="الدوحة، قطر">Doha, Qatar</p>
+              <div class="loc-underline"></div>
+            </div>
+          </div>
+        </div>
+        <a href="https://maps.app.goo.gl/kdcuHRLtbCAsFChh6" target="_blank" class="map-directions-btn">
+          <span data-en="GET DIRECTIONS →" data-ar="← احصل على الاتجاهات">GET DIRECTIONS &rarr;</span>
+        </a>
+        <p class="loc-hint" id="locHint">Click to expand map</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING SECTION -->
+  <section class="book-section">
+    <div class="book-photos">
+      <div class="book-photo bp1">
+        <img src="liked hair.jpeg" alt="Cinderella Beauty Center" />
+      </div>
+      <div class="book-photos-right">
+        <div class="book-photo bp2"></div>
+        <div class="book-photo bp3"></div>
+      </div>
+    </div>
+    <div class="booking-panel" id="booking">
+      <nav class="book-subnav">
+        <a href="#home"     data-en="HOME"     data-ar="الرئيسية">HOME</a>
+        <a href="#services" data-en="SERVICES" data-ar="الخدمات">SERVICES</a>
+        <a href="#about"    data-en="ABOUT"    data-ar="من نحن">ABOUT</a>
+        <a href="#gallery"  data-en="GALLERY"  data-ar="المعرض">GALLERY</a>
+        <a href="#contact"  data-en="CONTACT"  data-ar="اتصل بنا">CONTACT</a>
+      </nav>
+
+      <h2 class="booking-title" data-en="BOOK|YOUR|VISIT" data-ar="احجزي|زيارتك">BOOK<br>YOUR<br>VISIT</h2>
+
+      <form class="booking-form" id="bookingForm" onsubmit="submitBooking(event)" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="nameInput" data-en="FULL NAME" data-ar="الاسم الكامل">FULL NAME</label>
+            <input type="text" id="nameInput" required
+              placeholder="Your full name"
+              data-placeholder-en="Your full name"
+              data-placeholder-ar="اسمك الكامل" />
+          </div>
+          <div class="form-field">
+            <label for="phoneInput" data-en="PHONE" data-ar="الهاتف">PHONE</label>
+            <input type="tel" id="phoneInput" required
+              placeholder="+974 XXXX XXXX"
+              data-placeholder-en="+974 XXXX XXXX"
+              data-placeholder-ar="+974 XXXX XXXX" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="serviceSelect" data-en="SERVICE" data-ar="الخدمة">SERVICE</label>
+          <div class="select-wrapper">
+            <select id="serviceSelect" required>
+              <option value="" disabled selected data-en="Select a service" data-ar="اختر الخدمة">Select a service</option>
+              <option value="Hair"    data-en="Hair"    data-ar="الشعر">Hair</option>
+              <option value="Facial"  data-en="Facial"  data-ar="الوجه">Facial</option>
+              <option value="Nails"   data-en="Nails"   data-ar="الأظافر">Nails</option>
+              <option value="Massage" data-en="Massage" data-ar="المساج">Massage</option>
+              <option value="Body"    data-en="Body"    data-ar="الجسم">Body</option>
+            </select>
+            <span class="select-arrow">&#9660;</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="dateInput" data-en="DATE" data-ar="التاريخ">DATE</label>
+            <input type="date" id="dateInput" required />
+          </div>
+          <div class="form-field">
+            <label for="timeSelect" data-en="TIME" data-ar="الوقت">TIME</label>
+            <div class="select-wrapper">
+              <select id="timeSelect" required>
+                <option value="" disabled selected data-en="Select a time" data-ar="اختر الوقت">Select a time</option>
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="10:30 AM">10:30 AM</option>
+                <option value="11:00 AM">11:00 AM</option>
+                <option value="11:30 AM">11:30 AM</option>
+                <option value="12:00 PM">12:00 PM</option>
+                <option value="12:30 PM">12:30 PM</option>
+                <option value="1:00 PM">1:00 PM</option>
+                <option value="1:30 PM">1:30 PM</option>
+                <option value="2:00 PM">2:00 PM</option>
+                <option value="2:30 PM">2:30 PM</option>
+                <option value="3:00 PM">3:00 PM</option>
+                <option value="3:30 PM">3:30 PM</option>
+                <option value="4:00 PM">4:00 PM</option>
+                <option value="4:30 PM">4:30 PM</option>
+                <option value="5:00 PM">5:00 PM</option>
+                <option value="5:30 PM">5:30 PM</option>
+                <option value="6:00 PM">6:00 PM</option>
+                <option value="6:30 PM">6:30 PM</option>
+                <option value="7:00 PM">7:00 PM</option>
+                <option value="7:30 PM">7:30 PM</option>
+                <option value="8:00 PM">8:00 PM</option>
+                <option value="8:30 PM">8:30 PM</option>
+              </select>
+              <span class="select-arrow">&#9660;</span>
+            </div>
+          </div>
+        </div>
+        <div id="formError" class="form-error" style="display:none;"></div>
+        <button type="submit" class="btn-rose full-w">
+          <span data-en="SEND VIA WHATSAPP" data-ar="إرسال عبر واتساب">SEND VIA WHATSAPP</span>
+        </button>
+      </form>
+
+      <p class="book-insta">
+        <span data-en="FOLLOW US ON INSTAGRAM" data-ar="تابعونا على إنستغرام">FOLLOW US ON INSTAGRAM</span>
+        &nbsp;<a href="https://www.instagram.com/cindrellabeautycenter" target="_blank">@CINDRELLABEAUTYCENTER</a>
+      </p>
+      <p class="book-copy" data-en="ALL RIGHTS RESERVED — CINDERELLA BEAUTY CENTER · DOHA, QATAR" data-ar="جميع الحقوق محفوظة — مركز سندريلا للتجميل · الدوحة، قطر">
+        ALL RIGHTS RESERVED &mdash; CINDERELLA BEAUTY CENTER &middot; DOHA, QATAR
+      </p>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

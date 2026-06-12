@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"c:\\\\Users\\\\USER\\\\OneDrive\\\\Desktop\\\\website creater\\\\\" | findstr /i \"nails\")",
+      "Read(//c/Users/USER/OneDrive/Desktop/website creater\" | findstr /**)"
+    ]
+  }
+}
