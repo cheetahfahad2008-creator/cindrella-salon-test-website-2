@@ -161,7 +161,7 @@ a { color: inherit; }
   height: 72px;
   gap: 16px;
 }
-.nav-logo img { height: 48px; object-fit: contain; }
+.nav-logo img { height: 48px; width: auto; object-fit: contain; }
 .nav-links {
   display: flex; list-style: none; gap: 36px;
   flex: 1;
@@ -290,7 +290,7 @@ a { color: inherit; }
   min-height: calc(100vh - 72px);
   background-image:
     linear-gradient(to bottom, rgba(19,10,13,.28) 0%, rgba(19,10,13,.52) 65%, rgba(19,10,13,.7) 100%),
-    url("../main .png");
+    url("../images/hero.webp");
   background-size: cover;
   background-position: center;
   display: flex;
@@ -366,16 +366,25 @@ a { color: inherit; }
 }
 .about-photos {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 3px;
   min-height: 560px;
 }
-.about-photo { display: block; }
-.p1 { background: url("../salon 1.jpeg") center 35%/cover no-repeat; }
-.p2 { background: url("../product 1.jpeg") center 15%/100% no-repeat; }
-.p3 { background: url("../proudct 2.jpeg") center/cover no-repeat; }
-.p4 { background: url("../salon 2.jpeg") center/cover no-repeat; }
+.about-cell {
+  position: relative;
+  overflow: hidden;
+}
+.about-photo {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.p1 { object-position: center 35%; }
+.p2 { object-position: center 15%; }
 
 /* ══════════════════════════════════
    PORTFOLIO INTRO
@@ -394,14 +403,15 @@ a { color: inherit; }
 }
 .portfolio-photos {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .portfolio-photo {
-  min-height: 700px;
+  display: block;
+  width: 100%;
+  height: 700px;
+  object-fit: cover;
 }
-.pp1 { background: url("../real nails.jpeg") center 20%/cover no-repeat; }
-.pp2 { background: url("../hair 1.jpeg") center/cover no-repeat; }
-.pp3 { background: url("../hair 2.jpeg") center/cover no-repeat; }
+.pp1 { object-position: center 20%; }
 .portfolio-sub {
   font-size: 12px;
   font-weight: 600;
@@ -447,6 +457,8 @@ a { color: inherit; }
   position: relative;
   overflow: hidden;
   cursor: pointer;
+  display: block;
+  text-decoration: none;
 }
 .svc-card::before {
   content: '';
@@ -486,35 +498,35 @@ a { color: inherit; }
 .svc-card.hair::before {
   background-image:
     linear-gradient(to top, rgba(19,10,13,.78) 0%, rgba(19,10,13,.22) 52%, rgba(19,10,13,.1) 100%),
-    url("../salon hair.jpeg");
+    url("../images/service-hair.webp");
   background-size: cover;
   background-position: center;
 }
 .svc-card.facial::before {
   background-image:
     linear-gradient(to top, rgba(19,10,13,.78) 0%, rgba(19,10,13,.22) 52%, rgba(19,10,13,.1) 100%),
-    url("../face.png");
+    url("../images/service-facial.webp");
   background-size: cover;
   background-position: center 35%;
 }
 .svc-card.nails::before {
   background-image:
     linear-gradient(to top, rgba(19,10,13,.78) 0%, rgba(19,10,13,.22) 52%, rgba(19,10,13,.1) 100%),
-    url("../nails salom.jpeg");
+    url("../images/service-nails.webp");
   background-size: cover;
   background-position: center;
 }
 .svc-card.massage::before {
   background-image:
     linear-gradient(to top, rgba(19,10,13,.78) 0%, rgba(19,10,13,.22) 52%, rgba(19,10,13,.1) 100%),
-    url("../meg salon.jpeg");
+    url("../images/service-massage.webp");
   background-size: cover;
   background-position: center;
 }
 .svc-card.body::before {
   background-image:
     linear-gradient(to top, rgba(19,10,13,.78) 0%, rgba(19,10,13,.22) 52%, rgba(19,10,13,.1) 100%),
-    url("../wax.jpeg");
+    url("../images/service-body.webp");
   background-size: cover;
   background-position: center;
 }
@@ -977,14 +989,22 @@ a { color: inherit; }
 }
 .book-photo { display: block; }
 .bp1 { overflow: hidden; }
-.bp1 img { width: 100%; display: block; }
+.bp1 img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .book-photos-right {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-height: 0;
 }
-.bp2 { flex: 1; background: url("../spot nails.jpeg") center 67%/cover no-repeat; }
-.bp3 { flex: 1; background: url("../u nails.jpeg") center/cover no-repeat; }
+.bp2, .bp3 {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bp2 { object-position: center 67%; }
 
 .booking-panel {
   display: flex;
@@ -1138,9 +1158,9 @@ a { color: inherit; }
   }
   .hero-image { min-height: 56vw; }
   .hero-img-bg { min-height: 56vw; }
-  .about-photos { min-height: 56vw; }
+  .about-photos { height: 56vw; min-height: 0; }
   .portfolio-photos { grid-template-columns: 1fr 1fr 1fr; }
-  .portfolio-photo { min-height: 36vw; }
+  .portfolio-photo { height: 36vw; }
   .services-grid {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 280px 280px 280px;
@@ -1153,7 +1173,7 @@ a { color: inherit; }
   .hours { grid-template-columns: 1fr; }
   .hours-visual { min-height: 300px; }
   .book-photos { grid-template-columns: 1fr; }
-  .book-photos-right { flex-direction: row; min-height: 56vw; }
+  .book-photos-right { flex-direction: row; height: 56vw; min-height: 0; }
   .booking-panel { padding: 48px 36px; }
   .loc-card { width: 100%; max-width: 100%; }
   .loc-card.expanded { height: 380px; }
@@ -1172,7 +1192,7 @@ a { color: inherit; }
   .about-text { padding: 56px 28px; }
   .portfolio-header { padding: 52px 28px 44px; }
   .portfolio-photos { grid-template-columns: 1fr; }
-  .portfolio-photo { min-height: 72vw; }
+  .portfolio-photo { height: 72vw; }
   .hours-text { padding: 56px 28px; }
   .contact-info { padding: 48px 28px; }
   .booking-panel { padding: 44px 28px 36px; }
@@ -1192,4 +1212,33 @@ a { color: inherit; }
   .form-row { grid-template-columns: 1fr; }
   .contact-btns { flex-direction: row; flex-wrap: wrap; }
   .book-subnav { gap: 12px; }
+}
+
+/* ══════════════════════════════════
+   ACCESSIBILITY
+══════════════════════════════════ */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+.contact-link { text-decoration: none; }
+.contact-link:hover { color: var(--rose); text-decoration: underline; }
+.hours-note a { color: inherit; }
+
+/* Touch devices have no hover — always show the map hint */
+@media (hover: none) {
+  .loc-hint:not(.hidden) { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none; flex-wrap: wrap; white-space: normal; }
+  .loc-live-dot { animation: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+  .fade-in { opacity: 1 !important; transform: none !important; }
 }

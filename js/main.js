@@ -13,11 +13,13 @@ hamburger.addEventListener('click', () => {
   const open = navMobile.classList.toggle('open');
   hamburger.classList.toggle('open', open);
   hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  hamburger.setAttribute('aria-expanded', String(open));
 });
 navMobile.querySelectorAll('a').forEach(a => {
   a.addEventListener('click', () => {
     navMobile.classList.remove('open');
     hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
   });
 });
 
@@ -42,14 +44,16 @@ function submitBooking(e) {
   e.preventDefault();
   const name    = document.getElementById('nameInput').value.trim();
   const phone   = document.getElementById('phoneInput').value.trim();
-  const service = document.getElementById('serviceSelect').value;
+  const svcSel  = document.getElementById('serviceSelect');
+  const timeSel = document.getElementById('timeSelect');
+  const service = svcSel.value && svcSel.options[svcSel.selectedIndex].textContent;
   const date    = document.getElementById('dateInput').value;
-  const time    = document.getElementById('timeSelect').value;
+  const time    = timeSel.value && timeSel.options[timeSel.selectedIndex].textContent;
   const errorEl = document.getElementById('formError');
+  const isAr = document.documentElement.dir === 'rtl';
 
   // Validate
   if (!name || !phone || !service || !date || !time) {
-    const isAr = document.documentElement.dir === 'rtl';
     errorEl.textContent = isAr
       ? 'يرجى تعبئة جميع الحقول المطلوبة.'
       : 'Please fill in all fields before submitting.';
@@ -60,23 +64,37 @@ function submitBooking(e) {
 
   // Format date nicely
   const dateObj = new Date(date + 'T00:00:00');
-  const formattedDate = dateObj.toLocaleDateString('en-GB', {
+  const formattedDate = dateObj.toLocaleDateString(isAr ? 'ar' : 'en-GB', {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
   });
 
-  const msg = [
-    'Hello Cinderella Beauty Center! 🌸',
-    '',
-    `Name: ${name}`,
-    `Phone: ${phone}`,
-    `Service: ${service}`,
-    `Date: ${formattedDate}`,
-    `Time: ${time}`,
-    '',
-    'Please confirm my appointment. Thank you!'
-  ].join('\n');
+  const msg = isAr
+    ? [
+        'مرحباً مركز سندريلا للتجميل! 🌸',
+        '',
+        `الاسم: ${name}`,
+        `الهاتف: ${phone}`,
+        `الخدمة: ${service}`,
+        `التاريخ: ${formattedDate}`,
+        `الوقت: ${time}`,
+        '',
+        'يرجى تأكيد موعدي. شكراً!'
+      ].join('\n')
+    : [
+        'Hello Cinderella Beauty Center! 🌸',
+        '',
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Service: ${service}`,
+        `Date: ${formattedDate}`,
+        `Time: ${time}`,
+        '',
+        'Please confirm my appointment. Thank you!'
+      ].join('\n');
 
-  window.open('https://wa.me/97433994471?text=' + encodeURIComponent(msg), '_blank');
+  const waUrl = 'https://wa.me/97433994471?text=' + encodeURIComponent(msg);
+  const popup = window.open(waUrl, '_blank', 'noopener');
+  if (!popup) window.location.href = waUrl; // popup blocked (e.g. in-app browsers)
 }
 window.submitBooking = submitBooking;
 
@@ -112,12 +130,13 @@ function setLang(lang) {
   document.getElementById('langEn').classList.toggle('active', !isAr);
   document.getElementById('langAr').classList.toggle('active', isAr);
 
-  localStorage.setItem('cinderella-lang', lang);
+  try { localStorage.setItem('cinderella-lang', lang); } catch (_) { /* storage blocked (private mode) */ }
 }
 window.setLang = setLang;
 
 /* ── Restore saved language on load ── */
-const savedLang = localStorage.getItem('cinderella-lang');
+let savedLang = null;
+try { savedLang = localStorage.getItem('cinderella-lang'); } catch (_) { /* storage blocked (private mode) */ }
 if (savedLang === 'ar') setLang('ar');
 
 /* ── Set today as min date for booking ── */
@@ -127,22 +146,24 @@ if (dateInput) {
   dateInput.min = today;
 }
 
-/* ── Fade-in on scroll ── */
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      observer.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1 });
+/* ── Fade-in on scroll (skipped for reduced-motion users) ── */
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
 
-document.querySelectorAll(
-  '.hero-text, .about-text, .portfolio-header, .strip-label, .services-title, .hours-text, .booking-panel, .contact-info'
-).forEach(el => {
-  el.classList.add('fade-in');
-  observer.observe(el);
-});
+  document.querySelectorAll(
+    '.hero-text, .about-text, .portfolio-header, .strip-label, .services-title, .hours-text, .booking-panel, .contact-info'
+  ).forEach(el => {
+    el.classList.add('fade-in');
+    observer.observe(el);
+  });
+}
 
 /* ── Animated Location Map Card ── */
 (function () {
@@ -152,6 +173,7 @@ document.querySelectorAll(
   if (!scene || !card) return;
 
   let expanded = false;
+  let mapLoaded = false;
 
   scene.addEventListener('mousemove', function (e) {
     if (expanded) return;
@@ -174,11 +196,25 @@ document.querySelectorAll(
 
   window.toggleMapCard = function () {
     expanded = !expanded;
+    // Load the Google Maps iframe only on first expand (saves ~1MB on page load)
+    if (expanded && !mapLoaded) {
+      const iframe = card.querySelector('iframe[data-src]');
+      if (iframe) iframe.src = iframe.dataset.src;
+      mapLoaded = true;
+    }
     card.classList.toggle('expanded', expanded);
     scene.classList.toggle('expanded-scene', expanded);
+    card.setAttribute('aria-expanded', String(expanded));
     if (hint) hint.classList.toggle('hidden', expanded);
     card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
   };
+
+  card.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      window.toggleMapCard();
+    }
+  });
 }());
 
 const style = document.createElement('style');

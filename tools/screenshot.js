@@ -3,7 +3,7 @@ const path = require('path');
 
 async function takeScreenshot(options = {}) {
   const {
-    url = `file://${path.resolve(__dirname, 'index.html')}`,
+    url = `file://${path.resolve(__dirname, '..', 'index.html')}`,
     outputPath = 'screenshot.png',
     width = 1280,
     height = 800,
